@@ -11,8 +11,8 @@
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.7 system-ui,-apple-system,"Segoe UI","Hiragino Sans","Noto Sans JP",sans-serif;overflow-wrap:anywhere}
 main{max-width:720px;margin:0 auto;padding:40px 16px 64px}
 h1{font-size:28px;margin:0 0 8px}
-h2{font-size:20px;margin:32px 0 8px;border-top:1px solid var(--line);padding-top:24px}
-h3{font-size:17px;margin:24px 0 4px}
+h2{font-size:17px;margin:24px 0 4px}
+.lang{font-size:20px;margin:40px 0 8px;border-top:1px solid var(--line);padding-top:24px}
 .muted{color:var(--muted);font-size:14px}
 a{color:var(--link)}
 code{font-size:14px}
@@ -21,72 +21,110 @@ code{font-size:14px}
 <body>
 <main>
 <h1>auto-post Privacy Policy</h1>
-<p class="muted">Effective: 2026-11-10 · <a href="./">Home</a></p>
+<p class="muted">Effective: 2026-12-02 · <a href="./">Home</a></p>
 
-<h3>Who uses this app</h3>
-<p>auto-post is used only by its owner, for the owner's own accounts: the YouTube channels "AIに全投げ研究所" and "Old Genius, New Tools", and the owner's own X account. It has no other users and does not collect data from anyone else. auto-post uses YouTube API Services.</p>
+<h2>Who uses this app</h2>
+<p>auto-post is used only by its owner, for the owner's own accounts: the YouTube channels "AIに全投げ研究所" and "Old Genius, New Tools", and the owner's own X account. It has no other users, and it does not collect Google or YouTube user data about other people (the X part reads public X posts to suggest topics; it does not use Google user data). auto-post uses YouTube API Services.</p>
 
-<h3>What Google user data it accesses</h3>
+<h2>What Google user data it accesses</h2>
 <ul>
 <li><strong>YouTube upload</strong> (<code>https://www.googleapis.com/auth/youtube.upload</code>): to upload the owner's own videos to the owner's own channel, scheduled to be published at the planned time, or published immediately if that time is very close or has just passed.</li>
-<li><strong>YouTube read-only</strong> (<code>https://www.googleapis.com/auth/youtube.readonly</code>): before each upload, to read the authorized channel's ID and name and confirm it is the intended channel; afterwards, to read the publishing status and view count of the videos it uploaded.</li>
+<li><strong>YouTube read-only</strong> (<code>https://www.googleapis.com/auth/youtube.readonly</code>): whenever the tool uses the channel's authorization (before each upload, when checking the owner's videos, and at least once a day), to read the authorized channel's ID (the response also includes the channel name, which is not stored or logged) and confirm it is the intended channel and that the authorization is still valid; and to read the list of the owner's own videos, their publishing status, and their view, like and comment counts.</li>
+<li><strong>YouTube Analytics read-only</strong> (<code>https://www.googleapis.com/auth/yt-analytics.readonly</code>): to read reports about the owner's own channel and videos: views, average view duration, average percentage viewed, and subscribers gained or lost; and, as these reports are added to the tool, audience retention (how much each part of a video is watched), traffic sources (for example the Shorts feed, search or suggested videos), and, where YouTube provides them, thumbnail impressions and click-through rate. These numbers are stored as YouTube returns them; auto-post does not calculate its own scores or ratios from them.</li>
 </ul>
 <p>The videos are read from the owner's own Google Drive folder, which is shared with the tool's own service account (this does not use the owner's Google sign-in).</p>
 
-<h3>How the data is used and stored</h3>
+<h2>How the data is used and stored</h2>
 <ul>
-<li>The data is used only to upload and schedule the owner's videos and to record whether they were published and how many views they have.</li>
-<li>The owner's private Google Sheet receives the video URL, the publishing status, the view count, and short notes that can include the channel name (and, if the wrong channel was authorized, that channel's name and ID).</li>
-<li>The same kinds of information (channel name, video URL, view count, status) also appear in the run logs of the owner's private GitHub repository.</li>
+<li>The data is used only to upload and schedule the owner's videos, to record whether they were published, and to see how the owner's own videos perform so the owner can plan the next ones.</li>
+<li>The tool stores video IDs only in an encrypted secret of the owner's private GitHub repository. Only the tool's own runs use it; GitHub never displays its value to anyone, including the owner; the tool never shows it in logs or files; and the secret keeps no version history. In the sheet that the owner and Claude read, the tool writes only a reference number for each video (for example "控え#12"), not the video ID or URL.</li>
+<li>The tabs of that sheet hold the reference number, the publishing status, the view, like and comment counts, the channel's own analytics numbers, and short notes. In the notes, the channel is named with the name the owner set in the tool's settings, not with data from YouTube. Video titles are read from YouTube while counting but are not stored.</li>
+<li>The run logs of the owner's private GitHub repository show the reference number, view count and status, not the video ID or URL (logs from before 08:00 Japan time on 2026-11-17 can still include the video URL and the channel name until they are deleted, within 30 days as described below).</li>
+<li>The authorized channel's ID is stored as a setting in the owner's private GitHub repository, so the tool can confirm it is uploading to the right channel; it is checked against YouTube every day.</li>
+<li>The publishing status in the sheet is the tool's own record of each step (uploaded, scheduled, published); the current state is checked on YouTube using the video ID.</li>
+<li>The owner uses Claude, an AI service by Anthropic, to read those tabs (reference numbers, publishing status and numbers, but not the video IDs) only to summarize them for the owner and to help the owner plan the next videos. Claude is used under Anthropic's terms for the owner's plan. Summaries of the numbers can be written in the owner's private planning documents (Google Sheets and Google Docs); they do not include video IDs or URLs.</li>
+<li>Apart from Anthropic, the data is stored only in the owner's private Google Sheets and Google Docs, the private GitHub repository, and the owner's own computer (the local conversation records of Claude Code, the app the owner uses to talk to Claude), as described above, and is not given to any other service.</li>
+<li>auto-post does not display or allow any third-party content or advertising.</li>
 <li>The OAuth refresh token is stored only as an encrypted secret in the owner's private GitHub repository. It is masked in the run logs and never written to the sheet.</li>
 <li>Downloaded video files are deleted from the job's temporary storage as soon as the upload finishes or fails.</li>
 <li>auto-post has no website for users, and it does not use cookies or store anything on visitors' devices. This website itself does not use cookies or analytics.</li>
 </ul>
 
-<h3>Sharing</h3>
-<p>The data is not sold, not shared with other people, not used for advertising, and not used to train AI models. auto-post's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
-
-<h3>Retention and deletion</h3>
+<h2>How long the data is kept</h2>
 <ul>
-<li>Access can be revoked at any time at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>.</li>
-<li>If access is revoked, the owner deletes the YouTube data kept by auto-post (the channel names and view counts in the sheet, the related run logs in the private GitHub repository, and the stored token) within 30 days. Deletion requests are handled within 7 days.</li>
+<li>The owner's own view, like and comment counts and analytics numbers are kept while the owner's authorization remains in place and the video is still on YouTube.</li>
+<li>Once a day, every video ID in the tool's encrypted store is checked against YouTube; this check refreshes it. If a video is no longer on YouTube, its video ID is deleted, and its numbers are deleted from the sheet. A video ID that could not be checked for 28 days is also deleted. If the encrypted store cannot be used, every run is marked as failed so that the owner is notified until it is fixed.</li>
+<li>Once a day, auto-post checks that the authorization is still valid (this check also runs while the tool's posting is paused). If it has been revoked, the run is marked as failed, a notice is written to the sheet, and all data obtained from YouTube is deleted within 30 days.</li>
+<li>Run logs are deleted within 30 days after each run (by GitHub's retention setting and a daily cleanup job).</li>
+<li>Google Sheets keeps a version history of the sheet; the owner, the tool and Claude do not use it. Numbers removed from the sheet can remain in that history while the owner's authorization remains in place. The video URLs and IDs that the sheet held before 2026-11-17 were removed from its history by replacing the sheet with a fresh copy. The old copy, and an older sheet that had held video IDs, were moved to the Google Drive trash on 2026-11-27 and were permanently deleted from the trash by 2026-11-30.</li>
+</ul>
+
+<h2>Sharing</h2>
+<p>The data is not sold, not shared with other people and not used for advertising. Neither auto-post nor the owner uses this data to train AI models, and the owner's Claude account is set not to allow its conversations to be used to train Anthropic's models. auto-post's use and transfer of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</p>
+
+<h2>Revoking access and deletion</h2>
+<ul>
+<li>Access can be revoked at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a> (the same page is also at <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a>).</li>
+<li>If access is revoked, the owner deletes, within 30 days, all data that auto-post obtained from YouTube: everything in the sheets that came from YouTube (including the sheets' version history, removed by replacing each sheet with a fresh copy and permanently deleting the old one, including from the trash), the encrypted secret of video IDs in the private GitHub repository, the related run logs in the private GitHub repository, the channel ID setting, summaries made from that data (in the owner's planning documents and in Claude conversations, including Claude Code's conversation records on the owner's computer), and the stored token.</li>
+<li>Deletion can also be requested using the contact below; it is done within 7 days. Deleting data kept by auto-post does not affect any data stored by YouTube.</li>
 <li>Uploaded videos can be managed or deleted in YouTube Studio.</li>
 </ul>
-<p>See also the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+<p>By using auto-post, its user agrees to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. See also the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
-<h3>Contact</h3>
-<p>Questions or requests: open an issue at <a href="https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues">https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues</a>.</p>
+<h2>Changes</h2>
+<p>If auto-post starts to use other YouTube data (for example, comments on the owner's videos or search results about other channels), this policy is updated before that starts.</p>
 
-<h2 lang="ja">日本語（上と同じ中身）</h2>
+<h2>Contact</h2>
+<p>Questions or requests: open an issue at <a href="https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues">https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues</a>. Please do not post personal information in a public issue.</p>
+
+<h2 class="lang" lang="ja">日本語（上と同じ中身）</h2>
 <div lang="ja">
-<h3>使う人</h3>
-<p>auto-post を使うのは持ち主だけです。持ち主のアカウント（YouTube の「AIに全投げ研究所」「Old Genius, New Tools」と、持ち主の X のアカウント）のためだけに使います。ほかの利用者はおらず、ほかの人のデータは集めません。auto-post は YouTube API Services を使います。</p>
-<h3>使う Google のデータ</h3>
+<h2>使う人</h2>
+<p>auto-post を使うのは持ち主だけです。持ち主のアカウント（YouTube の「AIに全投げ研究所」「Old Genius, New Tools」と、持ち主の X のアカウント）のためだけに使います。ほかの利用者はいません。ほかの人の Google や YouTube のユーザーのデータは集めません（X の部分は、話題を探すために X の公開の投稿を読みますが、Google のユーザーのデータは使いません）。auto-post は YouTube API Services を使います。</p>
+<h2>使う Google のデータ</h2>
 <ul>
 <li>YouTube のアップロード（<code>https://www.googleapis.com/auth/youtube.upload</code>）：持ち主の動画を持ち主のチャンネルに上げるため。決めた時刻に公開する予約で上げ、その時刻がすぐ近いか少し過ぎていれば、すぐ公開で上げます。</li>
-<li>YouTube の読み取り（<code>https://www.googleapis.com/auth/youtube.readonly</code>）：上げる前に、許可したチャンネルの ID と名前を読み、決めたチャンネルと同じかを確かめるため。上げたあと、公開されたかと見られた数を読むため。</li>
+<li>YouTube の読み取り（<code>https://www.googleapis.com/auth/youtube.readonly</code>）：この道具が許可を使うたび（上げる前・持ち主の動画を確かめるとき・少なくとも1日1回）、許可したチャンネルの ID を読み（返ってくる中にチャンネル名も入りますが、残さず、ログにも出しません）、決めたチャンネルと同じか、許可が続いているかを確かめるため。また、持ち主の動画の一覧・公開の状態・見られた数・いいね数・コメント数を読むため。</li>
+<li>YouTube Analytics の読み取り（<code>https://www.googleapis.com/auth/yt-analytics.readonly</code>）：持ち主のチャンネルと動画のレポート（見られた数・平均視聴時間・平均視聴割合・登録者の増減と、この道具に足していくにつれて、視聴維持〔動画のそれぞれの部分がどれだけ見られたか〕・流入元〔ショートのフィード・検索・関連動画など〕と、YouTube が出す場合はサムネの表示回数とクリック率）を読むため。数字は YouTube が返したまま保存し、auto-post がそこから独自の点数や比率を計算することはありません。</li>
 </ul>
 <p>動画は、持ち主の Google Drive のフォルダ（この道具のサービスアカウントに共有したもの）から読みます（持ち主の Google のログインは使いません）。</p>
-<h3>使い方としまい方</h3>
+<h2>使い方としまい方</h2>
 <ul>
-<li>動画を上げて予約すること、公開されたかと見られた数を記録することだけに使います。</li>
-<li>持ち主の非公開の Google スプレッドシートに、動画の URL・公開の状態・見られた数と、チャンネル名が入ることのある短いメモを書きます（違うチャンネルを許可していたときは、そのチャンネルの名前と ID も）。</li>
-<li>同じ種類の情報（チャンネル名・動画の URL・見られた数・状態）は、持ち主の非公開の GitHub のリポジトリの実行ログにも出ます。</li>
-<li>許可のトークンは、持ち主の非公開の GitHub のリポジトリに、暗号化された Secret としてだけ保存します。実行ログでは隠し、表には書きません。</li>
-<li>ダウンロードした動画のファイルは、上げ終わったとき（失敗したときも）すぐ消します。</li>
-<li>auto-post に利用者向けのサイトは無く、cookie も使わず、端末に何も置きません。このサイトも cookie やアクセス解析を使いません。</li>
+<li>動画を上げて予約すること、公開されたかを記録すること、持ち主の動画がどう見られたかを見て次の動画を考えることだけに使います。</li>
+<li>この道具は、動画の ID を、持ち主の非公開の GitHub のリポジトリの暗号化された Secret にだけ置きます。使うのはこの道具の実行だけです。GitHub はその値を誰にも（持ち主にも）表示せず、この道具もログやファイルに出しません。版の履歴も残りません。持ち主と Claude が読む表には、この道具は動画ごとの控えの番号（例「控え#12」）だけを書き、動画の ID や URL は書きません。</li>
+<li>その表のタブには、控えの番号・公開の状態・見られた数・いいね数・コメント数・チャンネルの分析の数字・短いメモを書きます。メモでは、チャンネルを、この道具の設定で持ち主が決めた名前で書きます（YouTube から取ったデータは使いません）。数えるときに動画のタイトルを YouTube から読みますが、保存しません。</li>
+<li>持ち主の非公開の GitHub のリポジトリの実行ログには、控えの番号・見られた数・状態を出し、動画の ID や URL は出しません（2026-11-17 午前8時（日本時間）より前の実行ログには動画の URL とチャンネル名が入っていることがありますが、下のとおり30日以内に消えます）。</li>
+<li>許可したチャンネルの ID は、正しいチャンネルに上げるかを確かめるために、持ち主の非公開の GitHub のリポジトリに設定として保存します。毎日 YouTube と照らします。</li>
+<li>表の公開の状態は、この道具の各段階（上げた・予約した・公開した）の記録です。今の状態は、動画の ID で YouTube に確かめます。</li>
+<li>持ち主は、Anthropic の AI サービス Claude でそれらのタブ（控えの番号・公開の状態・数字。動画の ID は含まない）を読み、持ち主のための要約と、次の動画の企画のためだけに使います。Claude は、持ち主が契約しているプランの Anthropic の規約に従って使います。数字の要約は、持ち主の非公開の企画の文書（Google スプレッドシートと Google ドキュメント）に書くことがあります。要約には動画の ID や URL を入れません。</li>
+<li>Anthropic のほかは、上に書いた持ち主の非公開の Google スプレッドシート・Google ドキュメント・GitHub のリポジトリと、持ち主の PC（持ち主が Claude と話すアプリ Claude Code の、PC の中の会話の記録）にだけ置き、ほかのサービスには渡しません。</li>
+<li>auto-post は、ほかの会社のコンテンツや広告を表示せず、表示させることもありません。</li>
+<li>許可のトークン（OAuth のリフレッシュトークン）は、持ち主の非公開の GitHub のリポジトリに、暗号化された Secret としてだけ保存します。実行ログでは隠し、表には書きません。</li>
+<li>ダウンロードした動画のファイルは、上げ終わったとき（失敗したときも）すぐ、作業の一時的な置き場所から消します。</li>
+<li>auto-post に利用者向けのサイトは無く、cookie も使わず、訪れた人の端末に何も置きません。このサイトも cookie やアクセス解析を使いません。</li>
 </ul>
-<h3>共有</h3>
-<p>データを売ったり、ほかの人に渡したり、広告や AI の学習に使ったりはしません。Google の API から受け取った情報の扱いは、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（Limited Use の決まりを含む）に従います。</p>
-<h3>保存の期間と削除</h3>
+<h2>保存の期間</h2>
 <ul>
-<li><a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> でいつでも許可を取り消せます。</li>
-<li>許可が取り消されたら、auto-post が持っている YouTube のデータ（表のチャンネル名と見られた数、非公開の GitHub のリポジトリにある関係する実行ログ、保存したトークン）を、持ち主が30日以内に消します。削除の依頼には7日以内に対応します。</li>
+<li>持ち主の動画の見られた数・いいね数・コメント数と分析の数字は、持ち主の許可が続き、その動画が YouTube にある間は残します。</li>
+<li>1日1回、この道具の暗号化された置き場にある動画の ID を全部 YouTube と照らします（これが取り直しになります）。YouTube に無くなった動画は、その ID を消し、表からその動画の数字も消します。28日のあいだ確かめられなかった動画の ID も消します。暗号化された置き場が使えないときは、直るまで毎回の実行を失敗にして持ち主に知らせます。</li>
+<li>許可が続いているかを1日1回確かめます（投稿を止めている間も確かめます）。取り消されていれば、実行を失敗として表に知らせを書き、YouTube から取ったデータを30日以内に全部消します。</li>
+<li>実行ログは、実行から30日以内に消します（GitHub の保存期間の設定と、毎日の消す処理による）。</li>
+<li>Google スプレッドシートには、表の版の履歴があります。持ち主も、この道具も、Claude も使いません。表から消した数字は、持ち主の許可が続く間、その履歴に残ることがあります。2026-11-17 より前に表にあった動画の URL と ID は、表を履歴の無いコピーに置き換えることで、履歴から消しました。元の表と、動画の ID を置いていた前の表は、2026-11-27 に Google Drive のゴミ箱に移し、2026-11-30 までにゴミ箱からも完全に消しました。</li>
+</ul>
+<h2>共有</h2>
+<p>データを売ったり、ほかの人に渡したり、広告に使ったりはしません。auto-post も持ち主も、このデータで AI を学習させることはありません。持ち主の Claude のアカウントは、会話を Anthropic のモデルの学習に使わせない設定にしています。Google の API から受け取った情報の扱いは、<a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>（Limited Use の決まりを含む）に従います。</p>
+<h2>許可の取り消しと削除</h2>
+<ul>
+<li><a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>（同じ画面は <a href="https://myaccount.google.com/permissions">https://myaccount.google.com/permissions</a> にもあります）でいつでも許可を取り消せます。</li>
+<li>許可が取り消されたら、auto-post が YouTube から取ったデータを全部（表のうち YouTube から取ったもの全部〔表の版の履歴を含む。履歴は、表を履歴の無いコピーに置き換えて元を（ゴミ箱からも）完全に消すことで消す〕、非公開の GitHub のリポジトリにある動画の ID の暗号化された Secret、非公開の GitHub のリポジトリにある関係する実行ログ、チャンネルの ID の設定、そのデータから作った要約〔持ち主の企画の文書と Claude の会話の中の物。持ち主の PC にある Claude Code の会話の記録を含む〕、保存したトークン）、持ち主が30日以内に消します。</li>
+<li>下の連絡先から削除を頼むこともできます。7日以内に消します。auto-post が持っているデータを消しても、YouTube に保存されているデータには影響しません。</li>
 <li>上げた動画は YouTube Studio で管理・削除できます。</li>
 </ul>
-<p><a href="https://www.youtube.com/t/terms">YouTube 利用規約</a>と <a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>も参照してください。</p>
-<h3>連絡先</h3>
-<p>質問・依頼は <a href="https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues">https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues</a> に書いてください。</p>
+<p>auto-post を使う人は、<a href="https://www.youtube.com/t/terms">YouTube 利用規約</a>に従うことに同意します。<a href="https://policies.google.com/privacy">Google プライバシーポリシー</a>も参照してください。</p>
+<h2>変更</h2>
+<p>auto-post が、ほかの YouTube のデータ（たとえば持ち主の動画へのコメントや、ほかのチャンネルの検索結果）を使い始めるときは、その前にこのポリシーを改めます。</p>
+<h2>連絡先</h2>
+<p>質問・依頼は <a href="https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues">https://github.com/fukuokatakeru001-eng/fukuokatakeru001-eng.github.io/issues</a> に書いてください。公開の場なので、個人の情報は書かないでください。</p>
 </div>
 </main>
 </body>
